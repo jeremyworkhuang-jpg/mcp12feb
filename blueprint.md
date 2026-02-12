@@ -1,27 +1,11 @@
-
-# Blueprint: Donation Platform
-
-## Overview
-
-This document outlines the design, features, and development plan for a web-based donation platform. The platform connects donors with non-governmental organizations (NGOs) to facilitate the donation of goods. The application is built with modern, framework-less web technologies (HTML, CSS, JavaScript) and leverages Firebase for backend services.
-
-## Implemented Features
-
-### Design and Styling
-- **Modern Aesthetics:** A clean and visually appealing design with a consistent color scheme, modern typography, and subtle animations.
-- **Responsive Layout:** The application is fully responsive and adapts to various screen sizes for a seamless experience on both desktop and mobile devices.
-- **Improved User Experience:**
-    - **Expressive Typography:** Using the 'Poppins' font family with varying weights and sizes to create a clear visual hierarchy.
-    - **Color Palette:** A vibrant color palette with a primary blue for interactive elements and a clean white and light gray for backgrounds.
-    - **Subtle Textures:** A subtle SVG background pattern adds a tactile feel to the application.
-    - **Depth and Interactivity:** Multi-layered drop shadows, "glow" effects on interactive elements, and smooth transitions create a sense of depth and responsiveness.
-- **Accessibility (A11Y):** The design and code will follow accessibility best practices to ensure the platform is usable by everyone.
-
 ### Core Functionality
 - **User Authentication:** Users can sign up and log in as either a "Donor" or an "NGO".
 - **Donation Listings:**
     - Donors can create listings for items they wish to donate, including a name, description, quantity, and image.
+    - Donors can create listings for items they wish to donate without being logged in.
+    - The creation form includes fields for the donor's name and email for coordination.
     - Users can browse and search for available donations.
+    - Users can browse and search for available donations on the "Find Donations" page.
 - **User Dashboard:** A personalized dashboard for users to track their donation activity and impact.
 - **Admin Panel:** A dedicated dashboard for administrators to manage users and donation listings.
 
@@ -41,3 +25,10 @@ This document outlines the design, features, and development plan for a web-base
     -   Adding a subtle background texture.
     -   Implementing improved shadows, transitions, and interactive effects for a more dynamic user experience.
 3.  **Create Blueprint:** Create this `blueprint.md` file to document the project and the current development plan.
+
+## Current Task: Allow Anonymous Donation Submissions
+
+### Plan
+1.  **Update Create Listing Form:** Modified `create-listing.html` to remove the login dependency and add `donor-name` and `donor-email` fields.
+2.  **Update Submission Logic:** Updated `script.js` to handle form submission without requiring user authentication. The donor's contact information is now saved with the donation data.
+3.  **Ensure Visibility:** Updated `find-donations.html` to ensure that it has the correct structure to display the listings fetched from Firestore, making submitted donations visible to users.

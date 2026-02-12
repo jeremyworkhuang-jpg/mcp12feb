@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     // Highlight active navigation link
     const navLinks = document.querySelectorAll('nav a');
@@ -16,12 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (createListingForm) {
         createListingForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const user = auth.currentUser;
-            if (!user) {
-                alert('You must be logged in to create a listing.');
-                return;
-            }
 
+            const donorName = createListingForm['donor-name'].value;
+            const donorEmail = createListingForm['donor-email'].value;
             const itemName = createListingForm['item-name'].value;
             const description = createListingForm['description'].value;
             const quantity = createListingForm['quantity'].value;
@@ -29,7 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const createListing = (imageUrl = '') => {
                 db.collection('donations').add({
-                    donorId: user.uid,
+                    donorName,
+                    donorEmail,
                     itemName,
                     description,
                     quantity: parseInt(quantity),
@@ -46,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             if (imageFile) {
-                const storageRef = storage.ref(`donations/${user.uid}/${imageFile.name}`);
+                const storageRef = storage.ref(`donations/${imageFile.name}`);
                 storageRef.put(imageFile).then(snapshot => {
                     snapshot.ref.getDownloadURL().then(downloadURL => {
                         createListing(downloadURL);
