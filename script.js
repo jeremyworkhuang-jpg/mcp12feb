@@ -84,25 +84,58 @@ document.addEventListener('DOMContentLoaded', () => {
     // Impact Dashboard Chart
     const chartCanvas = document.getElementById('donations-by-category-chart');
     if (chartCanvas) {
-        new Chart(chartCanvas, {
-            type: 'bar',
-            data: {
-                labels: ['Food', 'Clothing', 'Electronics', 'Furniture', 'Books'],
-                datasets: [{
-                    label: 'Donations by Category',
-                    data: [12, 19, 3, 5, 2],
-                    backgroundColor: 'rgba(0, 123, 255, 0.5)',
-                    borderColor: 'rgba(0, 123, 255, 1)',
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                scales: {
-                    y: {
-                        beginAtZero: true
+        const categories = ['Food', 'Clothing', 'Electronics', 'Furniture', 'Books'];
+        const categoryCounts = {
+            'Food': 0,
+            'Clothing': 0,
+            'Electronics': 0,
+            'Furniture': 0,
+            'Books': 0
+        };
+
+        db.collection('donations').get().then(snapshot => {
+            snapshot.forEach(doc => {
+                const donation = doc.data();
+                const itemNameLower = donation.itemName ? donation.itemName.toLowerCase() : '';
+
+                if (itemNameLower.includes('food') || itemNameLower.includes('canned') || itemNameLower.includes('groceries') || itemNameLower.includes('produce')) {
+                    categoryCounts['Food']++;
+                } else if (itemNameLower.includes('clothes') || itemNameLower.includes('apparel') || itemNameLower.includes('shoes') || itemNameLower.includes('garment')) {
+                    categoryCounts['Clothing']++;
+                } else if (itemNameLower.includes('electronics') || itemNameLower.includes('gadget') || itemNameLower.includes('computer') || itemNameLower.includes('phone') || itemNameLower.includes('tv')) {
+                    categoryCounts['Electronics']++;
+                } else if (itemNameLower.includes('furniture') || itemNameLower.includes('table') || itemNameLower.includes('chair') || itemNameLower.includes('sofa') || itemNameLower.includes('bed')) {
+                    categoryCounts['Furniture']++;
+                } else if (itemNameLower.includes('book') || itemNameLower.includes('textbook') || itemNameLower.includes('novel')) {
+                    categoryCounts['Books']++;
+                }
+                // Add an 'Other' category or default if no match is found, for now it will just be ignored.
+            });
+
+            const chartData = categories.map(cat => categoryCounts[cat]);
+
+            new Chart(chartCanvas, {
+                type: 'bar',
+                data: {
+                    labels: categories,
+                    datasets: [{
+                        label: 'Donations by Category',
+                        data: chartData,
+                        backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                        borderColor: 'rgba(0, 123, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
                     }
                 }
-            }
+            });
+        }).catch(error => {
+            console.error("Error fetching donations for dashboard chart:", error);
         });
     }
 });
