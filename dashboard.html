@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Dashboard - Donation Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="create-listing.html">Create Listing</a></li>
+                <li><a href="find-donations.html">Find Donations</a></li>
+                <li><a href="auth.html">Login/Sign Up</a></li>
+                <li><a href="dashboard.html">Impact Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="dashboard-container">
+            <h1>Your Impact Dashboard</h1>
+            <p>Track the impact of your donations and see the difference you're making in your community.</p>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Donations</h3>
+                    <p>5</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Items Donated</h3>
+                    <p>25</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Donations Accepted</h3>
+                    <p>4</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="donations-by-category-chart"></canvas>
+            </div>
+        </div>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="create-listing.html">Create Listing</a></li>
+                <li><a href="find-donations.html">Find Donations</a></li>
+                <li><a href="auth.html">Login/Sign Up</a></li>
+                <li><a href="dashboard.html">Impact Dashboard</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Give a little, help a lot.</h1>
+            <p>Our platform connects you with NGOs that need your help. Donate your unused items and make a real difference.</p>
+            <a href="create-listing.html" class="cta-button">Donate Now</a>
+        </section>
+
+        <section class="about-us">
+            <h2>About Us</h2>
+            <p>We are a non-profit organization dedicated to facilitating the donation of goods to those in need. Our platform makes it easy for individuals to connect with NGOs and contribute to their communities.</p>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <h3>1. Create a Listing</h3>
+                    <p>List the items you want to donate with a simple form.</p>
+                </div>
+                <div class="step">
+                    <h3>2. Get Matched</h3>
+                    <p>Our system automatically matches your donation with a local NGO.</p>
+                </div>
+                <div class="step">
+                    <h3>3. Schedule a Pickup</h3>
+                    <p>The NGO will contact you to schedule a convenient pickup time.</p>
+                </div>
+                <div class="step">
+                    <h3>4. Track Your Impact</h3>
+                    <p>See the impact of your donation on your personal dashboard.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
